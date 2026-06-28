@@ -1,0 +1,67 @@
+58: HORROR_GENRES: frozenset[str] = frozenset({
+80:     # Verified tick SVG (Twitter/Reddit blue check style)
+83:         'xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-left:6px">'
+92:         avatar_style = f'background-image:url("data:image/png;base64,{pfp_b64}");background-size:cover;'
+94:         avatar_style = "background:radial-gradient(circle at 35% 35%,#ff6314,#c0390b);"
+107:         f'<span class="award {cls}" style="animation-delay:{delay}">{emoji}</span>'
+141: <style>
+178:     {avatar_style}
+298: </style>
+544:     subtitle_style:  str   = "",
+550:     genre:           str   = "general",
+553:     visual_style:    str   = "classic",
+574:         is_horror = genre.lower().strip() in HORROR_GENRES
+580:                 segments, subtitle_style, beep_timestamps,
+583:                 genre=genre,
+584:                 visual_style=visual_style,
+592:                     f"(genre='{genre}' is not a Horror sub-genre). Rendering single file."
+596:                 segments, subtitle_style, beep_timestamps, _log,
+598:                 visual_style=visual_style,
+615:     segments, subtitle_style, beep_timestamps,
+617:     *, hook_sentence: str = "", genre: str = "horror",
+618:     visual_style: str = "classic", screenshot_path: str = "",
+621:     if genre.lower().strip() not in HORROR_GENRES:
+623:             f"🚫 [PART2 GUARD] _render_two_part() called with genre='{genre}' "
+624:             f"which is not a Horror sub-genre. Part 2 is Horror-exclusive. "
+630:             segments, subtitle_style, beep_timestamps, _log,
+632:             visual_style=visual_style,
+660:         p1_segments, subtitle_style, p1_beeps, _log,
+661:         hook_sentence=hook_sentence, visual_style=visual_style, screenshot_path=screenshot_path,
+700:         p2_segments, subtitle_style, p2_beeps, _log,
+701:         hook_sentence=f"Part 2 of {stem}", visual_style=visual_style, screenshot_path=screenshot_path,
+721:     segments, subtitle_style, beep_timestamps, _log,
+722:     *, hook_sentence: str = "", visual_style: str = "classic", screenshot_path: str = "", slideshow_assets: list = None,
+740:         # Progressive and slideshow styles bake the text into the thread card itself, so
+743:         if segments and visual_style not in ("progressive", "slideshow"):
+745:             _write_ass(segments, sub_file, subtitle_style)
+763:         # ── VISUAL STYLE BRANCH ───────────────────────────────────────────
+764:         if visual_style == "progressive" and segments:
+765:             _log("🧵 Visual style = PROGRESSIVE (unlocking thread).")
+790:         elif visual_style == "slideshow":
+791:             _log("🎞️  Visual style = SLIDESHOW (Auto-Scrolling Generated Text).")
+817:             _log("🎨 Visual style = CLASSIC — animated dark-mode Reddit card (v9.1)…")
+1311: def _write_ass(segments: list, path: str, style_override: str = "") -> None:
+1316:       • Words are grouped in pairs (1–2 per event) for kinetic flash-card style.
+1324:     default_style = (
+1325:         "Alignment=5,BorderStyle=1,Outline=2,Shadow=1,"
+1329:     style_str  = style_override or default_style
+1330:     style_dict: dict[str, str] = {}
+1331:     for part in style_str.split(","):
+1334:             style_dict[k.strip()] = v.strip()
+1336:     style_dict["Alignment"]   = "5"
+1337:     style_dict["Outline"]     = str(max(int(style_dict.get("Outline", "2")), 2))
+1338:     style_dict["Shadow"]      = str(max(int(style_dict.get("Shadow",  "1")), 1))
+1339:     style_dict["BorderStyle"] = "1"
+1361:         "[V4+ Styles]",
+1363:         "Bold, Outline, Shadow, Alignment, BorderStyle, MarginV",
+1365:             f"Style: Default,"
+1366:             f"{style_dict.get('FontName','Arial Black')},"
+1367:             f"{style_dict.get('FontSize','28')},"
+1368:             f"{style_dict.get('PrimaryColour','&H00FFD700&')},"
+1369:             f"{style_dict.get('OutlineColour','&H00000000&')},"
+1370:             f"{style_dict.get('Bold','1')},"
+1371:             f"{style_dict['Outline']},"
+1372:             f"{style_dict['Shadow']},"
+1373:             f"{style_dict['Alignment']},"
+1374:             f"{style_dict['BorderStyle']},"
+1379:         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
